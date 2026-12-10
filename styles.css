@@ -150,25 +150,42 @@ a {
   text-decoration: none;
 }
 
+/* Hero: club photo behind the name, with a dark overlay that is heavier on the
+   left and bottom (where the text sits) and fades into the near-black page below. */
 .hero {
   position: relative;
   isolation: isolate;
-  padding: 5.5rem 0 5rem;
-  background:
-    radial-gradient(ellipse 75% 70% at 85% -15%, rgba(212, 180, 131, 0.16), transparent 58%),
-    radial-gradient(ellipse 40% 50% at 0% 100%, rgba(212, 180, 131, 0.05), transparent 55%);
+  display: flex;
+  align-items: flex-end;
+  min-height: 64vh;
+  min-height: 64svh;
+  padding: 6rem 0 5.5rem;
+  overflow: hidden;
+  background: var(--bg);
 }
 
 .hero::before {
   content: "";
   position: absolute;
+  inset: -12px;
+  z-index: -2;
+  background-image: url("images/hero.jpg");
+  background-image: image-set(url("images/hero.webp") type("image/webp"), url("images/hero.jpg") type("image/jpeg"));
+  background-position: 18% 0%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(1.5px) saturate(0.85) brightness(0.9);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
-  opacity: 0.14;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  background-size: 180px 180px;
+  background:
+    linear-gradient(to right, rgba(9, 9, 11, 0.74) 0%, rgba(9, 9, 11, 0.52) 35%, rgba(9, 9, 11, 0.28) 70%, rgba(9, 9, 11, 0.18) 100%),
+    linear-gradient(to top, #09090b 0%, rgba(9, 9, 11, 0.78) 14%, rgba(9, 9, 11, 0.25) 42%, rgba(9, 9, 11, 0.3) 100%);
 }
 
 .hero-inner {
@@ -187,6 +204,10 @@ a {
   color: var(--accent);
 }
 
+.hero .eyebrow {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8), 0 0 2px rgba(0, 0, 0, 0.6);
+}
+
 .wordmark-xl {
   margin: 0.85rem 0 0;
   font-family: var(--font-display);
@@ -195,28 +216,7 @@ a {
   line-height: 0.9;
   letter-spacing: -0.045em;
   text-wrap: balance;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 2.15rem;
-  min-height: 48px;
-  padding: 0.75rem 1.3rem;
-  background: var(--ink);
-  color: #141210;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.8125rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  border-radius: 2px;
-}
-
-.button:hover {
-  background: var(--accent);
-  color: #1a140c;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.55);
 }
 
 .section {
@@ -304,15 +304,13 @@ a {
     letter-spacing: 0.08em;
   }
 
-  .button {
-    width: 100%;
-  }
 }
 
 @media (min-width: 720px) {
-
   .hero {
-    padding: 8.5rem 0 7rem;
+    min-height: 68vh;
+    min-height: 68svh;
+    padding: 8rem 0 7rem;
   }
 }
 

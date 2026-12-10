@@ -6,6 +6,18 @@ SoundCloud links use `https://on.soundcloud.com/MDtv2RlRM3JhLRjkZb`, which opens
 
 `images/og.png` is the social share image (1200×630). The Open Graph image URL is already absolute (`https://spinfunky.github.io/images/og.png`) in `index.html`. Replace the file, then publish it, when you want a new share image.
 
+## Hero photo
+
+The hero (the area with the big "spinfunky" name) uses the club photo as its background. The files are `images/hero.jpg` (about 93 KB) and `images/hero.webp` (about 73 KB); browsers that support WebP get the smaller file.
+
+To swap the photo:
+
+1. Save the new image as `images/hero.jpg` and, if you can, also as `images/hero.webp`. Keep the same file names, or update both `background-image` lines under `.hero::before` in `styles.css`.
+2. Adjust `background-position` under `.hero::before` (currently `18% 0%`, which keeps the disco balls at the top left in view on narrow screens).
+3. If the text gets hard to read, darken the two gradient overlays under `.hero::after`.
+
+The photo layer has a slight blur (`filter: blur(1.5px) ...`) to hide pixelation when a small source is stretched on wide screens.
+
 ## Mixes dropdown
 
 The **Mixes** item in the top nav is a dropdown button with two links, both opening in a new tab:
