@@ -6,6 +6,15 @@ SoundCloud links use `https://on.soundcloud.com/MDtv2RlRM3JhLRjkZb`, which opens
 
 `images/og.png` is the social share image (1200×630). The Open Graph image URL is already absolute (`https://spinfunky.github.io/images/og.png`) in `index.html`. Replace the file, then publish it, when you want a new share image.
 
+## Mixes dropdown
+
+The **Mixes** item in the top nav is a dropdown button with two links, both opening in a new tab:
+
+- SoundCloud: `https://on.soundcloud.com/MDtv2RlRM3JhLRjkZb`
+- Mixcloud: `https://www.mixcloud.com/spinfunky/`
+
+It opens on mouse hover and on keyboard focus, and toggles on click or tap. It closes on an outside click or tap, or on Escape. The small script for this is inline at the bottom of `index.html`, and the dropdown styles are at the end of `styles.css`. A subtle "Also on Mixcloud" link sits under the player in the Mixes section.
+
 ## Edit colors and type
 
 Background, ink, muted text, and the single brass accent are the variables at the top of `styles.css` (`:root`). The wordmark is Space Grotesk and the interface is Inter, both loaded from Google Fonts in the page’s `<head>`.

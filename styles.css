@@ -300,6 +300,10 @@ a {
     letter-spacing: 0.08em;
   }
 
+  .nav-dropdown-toggle {
+    letter-spacing: 0.08em;
+  }
+
   .button {
     width: 100%;
   }
@@ -318,3 +322,132 @@ a {
   }
 }
 
+/* Mixes dropdown */
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+.nav-dropdown-toggle {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-dropdown-toggle:hover,
+.nav-dropdown.is-open .nav-dropdown-toggle {
+  color: var(--accent);
+}
+
+.chevron {
+  width: 10px;
+  height: 10px;
+  margin-top: 1px;
+  transition: transform 0.18s ease;
+}
+
+.nav-dropdown.is-open .chevron {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: -0.9rem;
+  z-index: 20;
+  min-width: 11rem;
+  margin: 0;
+  padding: 0.35rem 0;
+  list-style: none;
+  background: #0e0e10;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
+}
+
+/* Invisible bridge so the menu stays open while the mouse moves from the toggle to the panel. */
+.nav-dropdown-menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.5rem;
+  height: 0.5rem;
+}
+
+.nav-dropdown.is-open .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s;
+}
+
+.nav .nav-dropdown-menu a {
+  display: flex;
+  width: 100%;
+  min-height: 42px;
+  padding: 0.55rem 1.1rem;
+  white-space: nowrap;
+  letter-spacing: 0.12em;
+}
+
+.nav .nav-dropdown-menu a:hover,
+.nav .nav-dropdown-menu a:focus-visible {
+  color: var(--accent);
+  text-decoration: none;
+  background: rgba(212, 180, 131, 0.07);
+}
+
+.also-on {
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.also-on a {
+  color: var(--muted);
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--line);
+}
+
+.also-on a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  /* Center the panel under the Mixes button on small screens. */
+  .nav-dropdown-menu {
+    right: auto;
+    left: 50%;
+    transform: translate(-50%, -4px);
+  }
+
+  .nav-dropdown.is-open .nav-dropdown-menu {
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron,
+  .nav-dropdown-menu {
+    transition: none;
+  }
+}

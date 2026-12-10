@@ -36,7 +36,28 @@
       <a class="wordmark" href="index.html">spinfunky</a>
       <nav class="nav" aria-label="Primary">
         <a href="index.html" aria-current="page">Home</a>
-        <a href="index.html#mixes">Mixes</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-controls="mixes-menu">
+            Mixes
+            <svg class="chevron" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2.5 4.5 6 8l3.5-3.5"/>
+            </svg>
+          </button>
+          <ul id="mixes-menu" class="nav-dropdown-menu">
+            <li>
+              <a href="https://on.soundcloud.com/MDtv2RlRM3JhLRjkZb" target="_blank" rel="noopener noreferrer">
+                SoundCloud
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.mixcloud.com/spinfunky/" target="_blank" rel="noopener noreferrer">
+                Mixcloud
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
+        </div>
         <a class="icon-link" href="https://on.soundcloud.com/MDtv2RlRM3JhLRjkZb" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M7 18h9.2a3.2 3.2 0 0 0 .5-6.36A5.2 5.2 0 0 0 7.3 9.2 3.6 3.6 0 0 0 7 18z"/>
@@ -74,6 +95,9 @@
             allow="autoplay"
             src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fspinfunky&amp;color=%23d4b483&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=true"></iframe>
         </div>
+        <p class="also-on">
+          <a href="https://www.mixcloud.com/spinfunky/" target="_blank" rel="noopener noreferrer">Also on Mixcloud<span class="sr-only"> (opens in a new tab)</span></a>
+        </p>
       </div>
     </section>
 
@@ -88,5 +112,78 @@
       </a>
     </div>
   </footer>
+  <script>
+    (function () {
+      var dropdown = document.querySelector('.nav-dropdown');
+      if (!dropdown) return;
+      var toggle = dropdown.querySelector('.nav-dropdown-toggle');
+      var lastPointerType = null;
+      var suppressFocusOpen = false;
+
+      function isOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
+      function setOpen(open) {
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        dropdown.classList.toggle('is-open', open);
+      }
+
+      // Remember whether focus came from a pointer (mouse/touch) or the keyboard.
+      toggle.addEventListener('pointerdown', function (e) { lastPointerType = e.pointerType; });
+      toggle.addEventListener('keydown', function () { lastPointerType = null; });
+
+      toggle.addEventListener('click', function (e) {
+        // A mouse click on a hover-opened menu keeps it open; taps and keyboard presses toggle.
+        if (e.detail > 0 && lastPointerType === 'mouse' && hoverOpened) {
+          hoverOpened = false;
+        } else {
+          setOpen(!isOpen());
+        }
+        lastPointerType = null;
+      });
+
+      // Desktop: open on mouse hover, close when the mouse leaves (unless keyboard focus is inside).
+      var hoverOpened = false;
+      dropdown.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'mouse' && !isOpen()) { setOpen(true); hoverOpened = true; }
+      });
+      dropdown.addEventListener('pointerleave', function (e) {
+        if (e.pointerType === 'mouse') {
+          hoverOpened = false;
+          if (!dropdown.querySelector(':focus-visible')) setOpen(false);
+        }
+      });
+
+      // Keyboard: open when the toggle or a menu link gets keyboard focus.
+      dropdown.addEventListener('focusin', function (e) {
+        if (suppressFocusOpen) return;
+        var fromPointer = e.target === toggle && lastPointerType !== null;
+        if (!fromPointer && e.target.matches(':focus-visible')) setOpen(true);
+      });
+      dropdown.addEventListener('focusout', function (e) {
+        if (!dropdown.contains(e.relatedTarget) && !dropdown.matches(':hover')) setOpen(false);
+      });
+
+      // Close on outside tap/click.
+      document.addEventListener('click', function (e) {
+        if (!dropdown.contains(e.target)) setOpen(false);
+      });
+
+      // Close when focus moves into the embedded player (clicks inside an iframe don't reach this document).
+      window.addEventListener('blur', function () {
+        setTimeout(function () {
+          if (document.activeElement && document.activeElement.tagName === 'IFRAME') setOpen(false);
+        }, 0);
+      });
+
+      // Close on Escape and return focus to the toggle without reopening.
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isOpen()) {
+          setOpen(false);
+          suppressFocusOpen = true;
+          toggle.focus();
+          suppressFocusOpen = false;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
