@@ -20,12 +20,27 @@ The photo layer has a slight blur (`filter: blur(1.5px) ...`) to hide pixelation
 
 ## Mixes dropdown
 
-The **Mixes** item in the top nav is a dropdown button with two links, both opening in a new tab:
+The **Mixes** item in the top nav is a dropdown button. It lists direct links to each SoundCloud mix, newest first. Each link opens the track page on SoundCloud in a new tab. The panel scrolls when the list is long, and long titles are cut off with an ellipsis.
 
-- SoundCloud: `https://on.soundcloud.com/MDtv2RlRM3JhLRjkZb`
-- Mixcloud: `https://www.mixcloud.com/spinfunky/`
+It opens on mouse hover and on keyboard focus, and toggles on click or tap. It closes on an outside click or tap, or on Escape. The small script for this is inline at the bottom of `index.html`, and the dropdown styles are at the end of `styles.css`.
 
-It opens on mouse hover and on keyboard focus, and toggles on click or tap. It closes on an outside click or tap, or on Escape. The small script for this is inline at the bottom of `index.html`, and the dropdown styles are at the end of `styles.css`. A subtle "Also on Mixcloud" link sits under the player in the Mixes section.
+### How the list stays current
+
+- **Static list (works without JavaScript).** The mixes are hardcoded in the `<ul id="mixes-menu">` list in `index.html`.
+- **Automatic refresh.** When the page loads, the script asks the embedded SoundCloud player for its tracks (Widget API `getSounds()`) and rebuilds the menu from them, sorted by upload date, newest first. A new upload therefore shows up in the menu without any edit. If the player or the API can't be reached, the static list stays.
+
+To add a mix to the static list by hand, copy one `<li>` and put it at the top of the list:
+
+```html
+<li>
+  <a href="https://soundcloud.com/spinfunky/your-track-slug" target="_blank" rel="noopener noreferrer">
+    <span class="mix-title">Your mix title</span>
+    <span class="sr-only">(opens in a new tab)</span>
+  </a>
+</li>
+```
+
+A subtle "Also on Mixcloud" link sits under the player in the Mixes section.
 
 ## Edit colors and type
 
