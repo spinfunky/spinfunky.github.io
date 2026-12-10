@@ -1,12 +1,12 @@
 # spinfunky
 
-A static site. `index.html`, `photos.html`, and `styles.css` sit at the repo root. There is no build step. Upload the folder as-is.
+A static site. `index.html` and `styles.css` sit at the repo root. There is no build step. Upload the folder as-is.
 
 SoundCloud links use `https://on.soundcloud.com/MDtv2RlRM3JhLRjkZb`, which opens the profile `https://soundcloud.com/spinfunky`. The mixes player embeds that profile.
 
 ## Edit the tagline
 
-In `index.html`, line 58, replace `Tagline TBD`:
+In `index.html`, line 56, replace `Tagline TBD`:
 
 ```html
 <p class="tagline">Tagline TBD</p>
@@ -14,38 +14,11 @@ In `index.html`, line 58, replace `Tagline TBD`:
 
 The comment above that line is marked `EDIT tagline`.
 
-## Edit the bio
-
-In `index.html`, line 88, replace `TBD` inside `#bio-text`:
-
-```html
-<p id="bio-text" class="bio-text">TBD</p>
-```
-
-Add more `<p>` elements directly after it if the bio needs more than one paragraph. Leave the heading as `Bio`.
-
-## Edit the photos
-
-Photos live on `photos.html`, not the home page. There are six tiles, lines 61–122. Each one is a placeholder until you add a file.
-
-For the first photo:
-
-1. Save the image as `images/photo1.jpg`. If you use another extension, change it in the `src`.
-2. Delete the `<div class="photo-placeholder">…</div>` for that tile.
-3. On the surrounding `<figure>`, remove the class `is-placeholder` (leave `photo-tile`).
-4. Uncomment the image and write a real alt description:
-
-```html
-<img src="images/photo1.jpg" alt="Describe this photo" width="900" height="1125">
-```
-
-Repeat for `images/photo2.jpg` (line 79) through `images/photo6.jpg` (line 119). A 4:5 portrait fits the tile; other shapes are cropped to fill.
-
-`images/og.png` is the social share image (1200×630). It is not a gallery photo. The Open Graph image URL is already absolute (`https://spinfunky.github.io/images/og.png`) in `index.html` and `photos.html`. Replace the file, then publish it, when you want a new share image.
+`images/og.png` is the social share image (1200×630). The Open Graph image URL is already absolute (`https://spinfunky.github.io/images/og.png`) in `index.html`. Replace the file, then publish it, when you want a new share image.
 
 ## Edit colors and type
 
-Background, ink, muted text, and the single brass accent are the variables at the top of `styles.css` (`:root`). The wordmark is Space Grotesk and the interface is Inter, both loaded from Google Fonts in each page’s `<head>`.
+Background, ink, muted text, and the single brass accent are the variables at the top of `styles.css` (`:root`). The wordmark is Space Grotesk and the interface is Inter, both loaded from Google Fonts in the page’s `<head>`.
 
 ## Deploy
 
