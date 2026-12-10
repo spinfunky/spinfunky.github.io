@@ -4,16 +4,6 @@ A static site. `index.html` and `styles.css` sit at the repo root. There is no b
 
 SoundCloud links use `https://on.soundcloud.com/MDtv2RlRM3JhLRjkZb`, which opens the profile `https://soundcloud.com/spinfunky`. The mixes player embeds that profile.
 
-## Edit the tagline
-
-In `index.html`, line 56, replace `Tagline TBD`:
-
-```html
-<p class="tagline">Tagline TBD</p>
-```
-
-The comment above that line is marked `EDIT tagline`.
-
 `images/og.png` is the social share image (1200×630). The Open Graph image URL is already absolute (`https://spinfunky.github.io/images/og.png`) in `index.html`. Replace the file, then publish it, when you want a new share image.
 
 ## Edit colors and type
