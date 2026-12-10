@@ -1,75 +1,66 @@
 # spinfunky
 
-A one-page DJ site. Plain `index.html` and `styles.css` at the repo root — no build step, no framework. Upload the folder as-is to any static host.
+A static site. `index.html`, `photos.html`, and `styles.css` sit at the repo root. There is no build step. Upload the folder as-is.
 
-The SoundCloud buttons use the short link `https://on.soundcloud.com/MDtv2RlRM3JhLRjkZb`, which redirects to the profile `https://soundcloud.com/spinfunky`. The mixes section embeds that profile with the official SoundCloud player.
+SoundCloud links use `https://on.soundcloud.com/MDtv2RlRM3JhLRjkZb`, which opens the profile `https://soundcloud.com/spinfunky`. The mixes player embeds that profile.
 
 ## Edit the tagline
 
-In `index.html`, replace the text on the tagline line (currently `Tagline TBD`):
+In `index.html`, line 58, replace `Tagline TBD`:
 
 ```html
 <p class="tagline">Tagline TBD</p>
 ```
 
-That paragraph is line 59, directly under the `spinfunky` heading. The HTML comment above it is marked `EDIT tagline`.
+The comment above that line is marked `EDIT tagline`.
 
 ## Edit the bio
 
-In `index.html`, replace `TBD` inside the paragraph with id `bio-text` (line 105):
+In `index.html`, line 88, replace `TBD` inside `#bio-text`:
 
 ```html
-<p id="bio-text">TBD</p>
+<p id="bio-text" class="bio-text">TBD</p>
 ```
 
-Add more `<p>` elements inside `<div class="bio-panel">` if the bio needs multiple paragraphs. Leave the heading text as `Bio`.
+Add more `<p>` elements directly after it if the bio needs more than one paragraph. Leave the heading as `Bio`.
 
 ## Edit the photos
 
-The Photos section is three tiles in `index.html` (lines 115–152). Each tile is a placeholder until you add a file.
+Photos live on `photos.html`, not the home page. There are six tiles, lines 61–122. Each one is a placeholder until you add a file.
 
 For the first photo:
 
-1. Save the image as `images/photo1.jpg`. PNG works too — if you use another extension, change it in the `src` below.
-2. Delete the placeholder `<div class="photo-placeholder">…</div>` for that tile.
+1. Save the image as `images/photo1.jpg`. If you use another extension, change it in the `src`.
+2. Delete the `<div class="photo-placeholder">…</div>` for that tile.
 3. On the surrounding `<figure>`, remove the class `is-placeholder` (leave `photo-tile`).
-4. Uncomment the image line and replace the alt text with a real description:
+4. Uncomment the image and write a real alt description:
 
 ```html
 <img src="images/photo1.jpg" alt="Describe this photo" width="900" height="1125">
 ```
 
-Do the same for `images/photo2.jpg` (line 135) and `images/photo3.jpg` (line 147). Portrait photos around a 4:5 ratio fit the tiles; anything else is cropped to fill (`object-fit: cover`).
+Repeat for `images/photo2.jpg` (line 79) through `images/photo6.jpg` (line 119). A 4:5 portrait fits the tile; other shapes are cropped to fill.
 
-`images/og.png` is the social share image (1200×630). It is not one of the photo tiles. After the site has a public URL, change the `og:image` and `twitter:image` meta tags near the top of `index.html` (lines 17 and 23) from `images/og.png` to the absolute URL, for example `https://your-domain.com/images/og.png`. Facebook, Slack, and iMessage ignore relative image paths. Add your live site URL as `og:url` in that same block.
+`images/og.png` is the social share image (1200×630). It is not a gallery photo. The Open Graph image URL is already absolute (`https://spinfunky.github.io/images/og.png`) in `index.html` and `photos.html`. Replace the file, then publish it, when you want a new share image.
 
-## Edit colors
+## Edit colors and type
 
-Accent colors, background, and fonts are the variables at the top of `styles.css` (`:root`, lines 3–17). The display face is Bricolage Grotesque and the body face is Outfit, both loaded from Google Fonts in the `<head>` of `index.html`.
+Background, ink, muted text, and the single brass accent are the variables at the top of `styles.css` (`:root`). The wordmark is Space Grotesk and the interface is Inter, both loaded from Google Fonts in each page’s `<head>`.
 
 ## Deploy
 
-Publish the repository root. Do not set a build command. `index.html` is already in the root, and `.nojekyll` is included so GitHub Pages serves the folder as static files.
+Publish the repository root. Leave the build command empty. `.nojekyll` is included so GitHub Pages serves every file.
+
+The user site is `https://spinfunky.github.io`, from the public repo `spinfunky/spinfunky.github.io`, branch `main`, folder `/` (root).
 
 ### GitHub Pages
 
-1. Push this folder to a GitHub repository.
-2. Open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the branch you pushed (for example `main`) and the folder **`/ (root)`**.
-5. Save. The site is published at `https://<user>.github.io/<repo>/` (or `https://<user>.github.io/` if the repo is named `<user>.github.io`).
+Push to `main` on `spinfunky/spinfunky.github.io`. Pages for a `username.github.io` repository serves the root of `main`.
 
 ### Netlify
 
-1. Go to [app.netlify.com](https://app.netlify.com) → **Add new site**.
-2. Either drag this folder onto **Deploy manually**, or connect the Git repository.
-3. If Netlify asks for build settings: leave **Build command** empty and set **Publish directory** to `.` (the repo root).
+Drag this folder onto a manual deploy, or connect the repo with an empty build command and publish directory `.`.
 
 ### Cloudflare Pages
 
-1. In the Cloudflare dashboard open **Workers & Pages → Create → Pages → Connect to Git** (or direct upload).
-2. Framework preset: **None**.
-3. Leave **Build command** empty.
-4. Set **Build output directory** to `/` (the repository root).
-
-Any other static host (including Vercel) works the same way: no install, no build, output is this folder.
+Framework preset None, empty build command, output directory `/`.
