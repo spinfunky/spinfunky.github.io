@@ -256,6 +256,16 @@ a {
   padding: 1.35rem 0 2rem;
 }
 
+.slogan {
+  margin: 0.5rem auto 1.5rem;
+  text-align: center;
+  font-size: clamp(1.25rem, 3.2vw, 1.75rem);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+}
+
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
