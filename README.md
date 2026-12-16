@@ -1,6 +1,6 @@
 # spinfunky
 
-A static site. `index.html` and `styles.css` sit at the repo root. There is no build step. Upload the folder as-is.
+A static site. `index.html`, `memories.html`, and `styles.css` sit at the repo root. There is no build step. Upload the folder as-is.
 
 SoundCloud links use `https://on.soundcloud.com/MDtv2RlRM3JhLRjkZb`, which opens the profile `https://soundcloud.com/spinfunky`. The mixes player embeds that profile.
 
@@ -17,6 +17,19 @@ To swap the photo:
 3. If the text gets hard to read, darken the two gradient overlays under `.hero::after`.
 
 The photo layer has a slight blur (`filter: blur(1.5px) ...`) to hide pixelation when a small source is stretched on wide screens.
+
+## Memories page
+
+`memories.html` is the photo page, linked as **Memories** in the top nav on both pages. It uses the same header, footer, and Mixes dropdown as the home page. On this page the dropdown uses the static list of mixes, because the SoundCloud player is only on the home page.
+
+The photos are in `images/memories/`, numbered in the order they appear:
+
+- `memory-N.jpg`: full view, long edge up to 1600px, shown in the lightbox.
+- `memory-N-thumb.jpg`: thumbnail, long edge up to 800px, lazy-loaded in the grid.
+
+EXIF data is stripped from all of them. The grid is a masonry layout (1 column on phones, 2 on tablets, 3 on desktop) that keeps each photo's shape. Clicking a photo opens it in a lightbox: Escape, the close button, or clicking the dark background closes it, and the arrow keys or arrow buttons move between photos. Without JavaScript, a photo opens as a plain image.
+
+To add a photo, save it as the next `memory-N.jpg` and `memory-N-thumb.jpg`, then copy one `<li>` in the `.memories-grid` list and update the file names, `width`/`height`, and alt text.
 
 ## Mixes dropdown
 
